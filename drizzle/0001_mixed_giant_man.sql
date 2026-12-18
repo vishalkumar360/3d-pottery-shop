@@ -1,0 +1,81 @@
+CREATE TABLE `commissions` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`token` varchar(40) NOT NULL,
+	`code` varchar(20) NOT NULL,
+	`status` enum('requested','quoted','accepted','declined','in_studio','ready','completed','cancelled') NOT NULL DEFAULT 'requested',
+	`form` varchar(40) NOT NULL,
+	`glaze` varchar(40) NOT NULL,
+	`quantity` int NOT NULL,
+	`neededBy` varchar(10) NOT NULL,
+	`useFor` varchar(60),
+	`notes` text,
+	`name` varchar(120) NOT NULL,
+	`email` varchar(200) NOT NULL,
+	`phone` varchar(40),
+	`quoteCents` int,
+	`quoteReadyBy` varchar(10),
+	`quoteMessage` text,
+	`quotedAt` timestamp,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `commissions_id` PRIMARY KEY(`id`),
+	CONSTRAINT `commissions_token_unique` UNIQUE(`token`),
+	CONSTRAINT `commissions_code_unique` UNIQUE(`code`)
+);
+--> statement-breakpoint
+CREATE TABLE `orders` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`token` varchar(40) NOT NULL,
+	`code` varchar(20) NOT NULL,
+	`status` enum('received','confirmed','ready','shipped','completed','cancelled') NOT NULL DEFAULT 'received',
+	`fulfillment` enum('ship','pickup') NOT NULL,
+	`name` varchar(120) NOT NULL,
+	`email` varchar(200) NOT NULL,
+	`phone` varchar(40),
+	`address1` varchar(200),
+	`address2` varchar(200),
+	`city` varchar(100),
+	`state` varchar(2),
+	`zip` varchar(10),
+	`pickupDate` varchar(10),
+	`pickupWindow` varchar(40),
+	`items` json NOT NULL,
+	`subtotalCents` int NOT NULL,
+	`shippingCents` int NOT NULL DEFAULT 0,
+	`totalCents` int NOT NULL,
+	`paymentMethod` varchar(20) NOT NULL,
+	`paid` boolean NOT NULL DEFAULT false,
+	`trackingNumber` varchar(60),
+	`note` text,
+	`studioNote` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `orders_id` PRIMARY KEY(`id`),
+	CONSTRAINT `orders_token_unique` UNIQUE(`token`),
+	CONSTRAINT `orders_code_unique` UNIQUE(`code`)
+);
+--> statement-breakpoint
+CREATE TABLE `pieces` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`slug` varchar(80) NOT NULL,
+	`stock` int NOT NULL DEFAULT 0,
+	`priceCents` int,
+	`hidden` boolean NOT NULL DEFAULT false,
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `pieces_id` PRIMARY KEY(`id`),
+	CONSTRAINT `pieces_slug_unique` UNIQUE(`slug`)
+);
+--> statement-breakpoint
+CREATE TABLE `restock` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`token` varchar(40) NOT NULL,
+	`slug` varchar(80) NOT NULL,
+	`name` varchar(120) NOT NULL,
+	`email` varchar(200) NOT NULL,
+	`phone` varchar(40),
+	`status` enum('waiting','notified','left') NOT NULL DEFAULT 'waiting',
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `restock_id` PRIMARY KEY(`id`),
+	CONSTRAINT `restock_token_unique` UNIQUE(`token`)
+);

@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Studio shelves"},{"path":"/bag","title":"Bag and checkout"},{"path":"/r/:token","title":"Order, commission or restock status"},{"path":"/admin","title":"Studio dashboard"}]}

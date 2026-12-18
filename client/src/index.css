@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-clay: var(--jc-clay);
+  --color-ash: var(--jc-ash);
+  --color-celadon: var(--jc-celadon);
+  --color-iron: var(--jc-iron);
+  --color-cobalt: var(--jc-cobalt);
+  --color-paper: var(--jc-paper);
+  --color-line: var(--jc-line);
+  --color-stone: var(--jc-muted);
+  --color-wall: var(--jc-wall);
+  --color-ok: var(--jc-ok);
+  --font-display: var(--jc-font-display);
+  --font-sans: var(--jc-font-ui);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Brand colours and fonts are set at runtime from shared/brand.config.ts (see client/src/lib/theme.ts).
+   The values below are only the first-paint fallback. */
+:root {
+  --jc-clay: #C9A88A;
+  --jc-ash: #E9E6E1;
+  --jc-celadon: #9DB8A6;
+  --jc-iron: #3A3532;
+  --jc-cobalt: #2E4A7D;
+  --jc-paper: #F4F2EE;
+  --jc-line: #D6D1CA;
+  --jc-muted: #6E6660;
+  --jc-wall: #E4E0DA;
+  --jc-ok: #3F6B53;
+  --jc-font-display: "Instrument Serif", Georgia, serif;
+  --jc-font-ui: Inter, ui-sans-serif, system-ui, sans-serif;
+
+  --radius: 1rem;
+  --background: var(--jc-paper);
+  --foreground: var(--jc-iron);
+  --card: #FBFAF8;
+  --card-foreground: var(--jc-iron);
+  --popover: #FBFAF8;
+  --popover-foreground: var(--jc-iron);
+  --primary: var(--jc-iron);
+  --primary-foreground: var(--jc-paper);
+  --secondary: var(--jc-ash);
+  --secondary-foreground: var(--jc-iron);
+  --muted: var(--jc-ash);
+  --muted-foreground: var(--jc-muted);
+  --accent: var(--jc-ash);
+  --accent-foreground: var(--jc-iron);
+  --destructive: #9C3D2E;
+  --destructive-foreground: #fff;
+  --border: var(--jc-line);
+  --input: var(--jc-line);
+  --ring: var(--jc-cobalt);
+  --chart-1: var(--jc-celadon);
+  --chart-2: var(--jc-clay);
+  --chart-3: var(--jc-cobalt);
+  --chart-4: var(--jc-iron);
+  --chart-5: var(--jc-muted);
+  --sidebar: var(--jc-paper);
+  --sidebar-foreground: var(--jc-iron);
+  --sidebar-primary: var(--jc-iron);
+  --sidebar-primary-foreground: var(--jc-paper);
+  --sidebar-accent: var(--jc-ash);
+  --sidebar-accent-foreground: var(--jc-iron);
+  --sidebar-border: var(--jc-line);
+  --sidebar-ring: var(--jc-cobalt);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--jc-font-ui);
+    font-size: 18px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   *
+   * This overrides Tailwind's default container behavior to:
+   * - Auto-center content (mx-auto)
+   * - Add responsive horizontal padding
+   * - Set max-width for large screens
+   *
+   * Usage: <div className="container">...</div>
+   *
+   * For custom widths, use max-w-* utilities directly:
+   * <div className="max-w-6xl mx-auto px-4">...</div>
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* 16px - mobile padding */
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem; /* 32px - desktop padding */
+      padding-right: 2rem;
+      max-width: 1280px; /* Standard content width */
+    }
+  }
+}
+/* ── Juniper Clay shared pieces ─────────────────────────────────────────── */
+.glass {
+  background: color-mix(in srgb, var(--jc-paper) 72%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid color-mix(in srgb, white 55%, transparent);
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px -18px rgba(58,53,50,.28);
+}
+.display {
+  font-family: var(--jc-font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.tap {
+  min-height: 56px;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+@keyframes jc-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes jc-rise { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
